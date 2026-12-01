@@ -54,6 +54,11 @@ android {
 }
 dependencies {
     lintChecks project(':lint-rules')
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:_'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }
 
 tasks.register('checks') {

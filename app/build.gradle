@@ -193,6 +193,7 @@ android {
         unitTests.returnDefaultValues = true
         animationsDisabled = true
         unitTests.all {
+            useJUnitPlatform()
             jvmArgs '-XX:+TieredCompilation', '-XX:TieredStopAtLevel=1'
         }
     }
@@ -585,6 +586,7 @@ dependencies {
     testImplementation project(':vpn-api-test')
     testImplementation "org.mockito.kotlin:mockito-kotlin:_"
     testImplementation Testing.junit4
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:_'
     testImplementation AndroidX.archCore.testing
     testImplementation AndroidX.core
     testImplementation AndroidX.test.ext.junit
