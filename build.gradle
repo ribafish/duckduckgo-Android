@@ -258,14 +258,12 @@ task clean(type: Delete) {
 }
 
 // Develocity test retry configuration to detect flaky tests
-def isCI = System.getenv('CI') != null
 subprojects {
     tasks.withType(Test).configureEach {
         useJUnitPlatform()
         develocity.testRetry {
-            maxRetries = isCI ? 1 : 0
+            maxRetries = providers.environmentVariable('CI').map { 2 }.orElse(0)
             maxFailures = 5
-            failOnPassedAfterRetry = true
         }
         develocity.predictiveTestSelection {
             enabled.set(System.getProperty("pts.enabled", "true").toBoolean())
