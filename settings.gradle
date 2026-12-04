@@ -32,13 +32,9 @@ develocity {
 }
 
 def ptsOnCi = providers.gradleProperty('ptsOnCi').map { it.isEmpty() || it.toBoolean() }.getOrElse(false)
-def ptsNotYet = [':autofill-impl:testDebugUnitTest', ':content-scope-scripts-impl:testDebugUnitTest',
-    ':dax-prompts-impl:testDebugUnitTest', ':duckchat-impl:testDebugUnitTest', ':installation-impl:testDebugUnitTest',
-    ':pir-impl:testDebugUnitTest', ':subscriptions-impl:testDebugUnitTest', ':sync-impl:testDebugUnitTest',
-    ':vpn-impl:testDebugUnitTest']
 gradle.allprojects {
     tasks.withType(Test).configureEach { task ->
-        def inScope = task.name == 'testDebugUnitTest' && !(task.path in ptsNotYet)
+        def inScope = task.name in ['testDebugUnitTest', 'testPlayDebugUnitTest']
         task.develocity.predictiveTestSelection {
             enabled = provider { inScope && task.options instanceof JUnitPlatformOptions && (!isCI || ptsOnCi) }
         }
