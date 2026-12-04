@@ -764,3 +764,9 @@ tasks.register('newModule', ModuleCreator) {
     repoRootDirectory.set(rootProject.layout.projectDirectory)
     appBuildGradleFile.set(layout.projectDirectory.file('build.gradle'))
 }
+
+tasks.withType(Test).named { it == 'testPlayDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

@@ -110,3 +110,9 @@ android {
         schemaDirectory("$projectDir/schemas")
     }
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

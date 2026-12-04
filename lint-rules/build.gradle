@@ -56,3 +56,9 @@ tasks.register('jvm_checks') {
 tasks.register('jvm_tests') {
     dependsOn 'test'
 }
+
+tasks.named('test', Test).configure {
+    develocity.testDistribution {
+        enabled = true
+    }
+}
