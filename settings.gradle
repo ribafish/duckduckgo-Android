@@ -31,6 +31,16 @@ develocity {
     }
 }
 
+def ptsOnCi = providers.gradleProperty('ptsOnCi').map { it.isEmpty() || it.toBoolean() }.getOrElse(false)
+gradle.allprojects {
+    tasks.withType(Test).configureEach { task ->
+        def inScope = task.name in ['testDebugUnitTest', 'testPlayDebugUnitTest']
+        task.develocity.predictiveTestSelection {
+            enabled = provider { inScope && task.options instanceof JUnitPlatformOptions && (!isCI || ptsOnCi) }
+        }
+    }
+}
+
 rootDir.eachFile(groovy.io.FileType.DIRECTORIES) { File parent ->
 
     String[] ignoreFolders = ["buildSrc", "fastlane", "submodules", "node_modules", "gradle", "build", ".maestro"]
