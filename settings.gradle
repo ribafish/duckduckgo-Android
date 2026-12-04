@@ -31,15 +31,16 @@ develocity {
     }
 }
 
-def ptsOnCi = providers.gradleProperty('ptsOnCi').present
-def onAnyCI = ['CI', 'GITHUB_ACTIONS', 'GITLAB_CI', 'JENKINS_URL', 'HUDSON_URL', 'TEAMCITY_VERSION',
-    'CIRCLE_BUILD_URL', 'bamboo_resultsUrl', 'TRAVIS_JOB_ID', 'BITRISE_BUILD_URL', 'GO_SERVER_URL',
-    'TF_BUILD', 'BUILDKITE', 'BITBUCKET_BUILD_NUMBER'].any { System.getenv(it) != null }
+def ptsOnCi = providers.gradleProperty('ptsOnCi').map { it.isEmpty() || it.toBoolean() }.getOrElse(false)
+def ptsNotYet = [':autofill-impl:testDebugUnitTest', ':content-scope-scripts-impl:testDebugUnitTest',
+    ':dax-prompts-impl:testDebugUnitTest', ':duckchat-impl:testDebugUnitTest', ':installation-impl:testDebugUnitTest',
+    ':pir-impl:testDebugUnitTest', ':subscriptions-impl:testDebugUnitTest', ':sync-impl:testDebugUnitTest',
+    ':vpn-impl:testDebugUnitTest']
 gradle.allprojects {
     tasks.withType(Test).configureEach { task ->
-        def inScope = task.path in [':app:testPlayDebugUnitTest', ':subscriptions-impl:testDebugUnitTest']
+        def inScope = task.name == 'testDebugUnitTest' && !(task.path in ptsNotYet)
         task.develocity.predictiveTestSelection {
-            enabled = provider { inScope && task.options instanceof JUnitPlatformOptions && (!onAnyCI || ptsOnCi) }
+            enabled = provider { inScope && task.options instanceof JUnitPlatformOptions && (!isCI || ptsOnCi) }
         }
     }
 }
