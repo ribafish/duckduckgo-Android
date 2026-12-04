@@ -87,3 +87,9 @@ dependencies {
     testImplementation project(':feature-toggles-test')
     testImplementation project(':data-store-test')
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

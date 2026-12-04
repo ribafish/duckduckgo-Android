@@ -109,3 +109,9 @@ android {
         buildConfigField "String", "NETP_DEBUG_SERVER_TOKEN", "\"${NETP_DEBUG_SERVER_TOKEN}\""
     }
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

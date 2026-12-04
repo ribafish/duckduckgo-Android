@@ -72,3 +72,9 @@ android {
 
     namespace 'com.duckduckgo.site.permissions.impl'
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

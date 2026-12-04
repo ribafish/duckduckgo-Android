@@ -72,3 +72,9 @@ android {
       baseline file("lint-baseline.xml")
   }
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

@@ -64,3 +64,9 @@ dependencies {
     testImplementation project(path: ':common-test')
     testImplementation project(path: ':feature-toggles-test')
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

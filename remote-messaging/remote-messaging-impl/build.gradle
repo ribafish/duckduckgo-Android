@@ -102,3 +102,9 @@ android {
     }
     namespace 'com.duckduckgo.remote.messaging.impl'
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

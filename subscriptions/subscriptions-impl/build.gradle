@@ -120,3 +120,9 @@ android {
     }
     namespace 'com.duckduckgo.subscriptions.impl'
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

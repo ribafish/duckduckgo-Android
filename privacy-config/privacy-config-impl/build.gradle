@@ -88,3 +88,8 @@ android {
   namespace 'com.duckduckgo.privacy.config.impl'
 }
 
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}

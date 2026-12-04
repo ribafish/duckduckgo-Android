@@ -106,3 +106,9 @@ dependencies {
     testImplementation Testing.robolectric
     testImplementation project(path: ':common-test')
 }
+
+tasks.withType(Test).named { it == 'testDebugUnitTest' }.configureEach {
+    develocity.testDistribution {
+        enabled = true
+    }
+}
